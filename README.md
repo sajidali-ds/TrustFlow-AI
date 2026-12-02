@@ -96,16 +96,3 @@ eval/                    labelled dataset + ablation harness
 tests/                   35 tests (policy edges, fault recovery, injection, seed immutability)
 ```
 
-## Also included
-
-* **Clarifying question:** for motor/electrical failures POL-006 makes replace-vs-refund the customer's choice, so with no stated preference the agent asks and changes nothing.
-* **Optional LLM intent extractor** (`INTENT_MODE=llm`): labels only. Injection flags and typed amounts stay rule-based, and the policy engine still gates every action.
-* **Demo UI:** `python3 server.py`.
-
-## Limits and next steps
-
-* Run the `llm + guardrail` row with a real key and report it; expand and independently label the dataset.
-* The LangGraph backend is implemented but untested (not installable where this was built); the built-in runner is what the tests cover.
-* Only one fault-recovery pattern per case; no rollback of a half-applied action.
-* Policies are a small written set; the engine is only as good as that encoding.
-* Simulated systems are JSON files; real APIs only touch `sandbox/`.
