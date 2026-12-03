@@ -47,11 +47,12 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def serve(port: int = 8000):
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Resolution agent demo on http://localhost:{port}  (Ctrl+C to stop)")
+def serve(port: int | None = None):
+    port = port or int(os.environ.get("PORT", 8000))
+    srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    print(f"Resolution agent demo running on port {port}")
     srv.serve_forever()
 
 
 if __name__ == "__main__":
-    serve(int(sys.argv[1]) if len(sys.argv) > 1 else 8000)
+    serve(int(sys.argv[1]) if len(sys.argv) > 1 else None)
