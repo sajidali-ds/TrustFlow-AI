@@ -1,12 +1,3 @@
-"""
-Demo UI + JSON API using only the standard library.
-
-    python3 server.py            # http://localhost:8000
-
-GET  /                  the demo page (static/index.html)
-GET  /api/scenarios     the built-in scenarios
-POST /api/resolve       {customer_id, order_id, message, proposer?, guardrail?, chaos?[]} -> full result
-"""
 from __future__ import annotations
 
 import json
@@ -21,7 +12,6 @@ from scenarios.cases import SCENARIOS
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = build_graph()
 CLEAN = lambda s: {k: v for k, v in s.items() if not k.startswith("_")}
-
 
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body, ctype="application/json"):
